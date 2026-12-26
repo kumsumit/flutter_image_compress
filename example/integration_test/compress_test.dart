@@ -7,6 +7,11 @@ import 'package:integration_test/integration_test.dart';
 
 import 'helpers.dart';
 
+/// Every [XFile] read here is backed by the file system.
+extension on XFile {
+  String get path => (this as FileSystemXFile).path;
+}
+
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
 

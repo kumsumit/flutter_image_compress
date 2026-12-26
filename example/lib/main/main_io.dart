@@ -17,6 +17,11 @@ import '../button.dart';
 import '../const/assets.g.dart';
 import '../time_logger.dart';
 
+/// Every [XFile] read here is backed by the file system.
+extension on XFile {
+  String get path => (this as FileSystemXFile).path;
+}
+
 Future<void> runMain() async {
   WidgetsFlutterBinding.ensureInitialized();
   runApp(const MyApp());
